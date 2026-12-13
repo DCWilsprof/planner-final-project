@@ -1,0 +1,4 @@
+node_modules/
+dist/
+planner.db
+.DS_Store

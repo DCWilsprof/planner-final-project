@@ -1,0 +1,559 @@
+:root {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #8e8b31;
+  background: #282626;
+  font-synthesis: none;
+  --ink: #1c2220;
+  --muted: #9c9c00;
+  --line: #e5e2d9;
+  --paper: #f8f8f4;
+  --green: #a9850d;
+  --green-dark: #524508;
+  --soft-green: #cbb66e;
+  --gold: #c39343;
+  --soft-gold: #f7f0e3;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(46, 55, 48, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 28px 24px;
+}
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+.subheader {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.header-subtitle {
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+.points-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  border-radius: var(--radius);
+  color: white;
+  background: linear-gradient(110deg, #5d4205, #5a4604);
+  box-shadow: var(--shadow);
+}
+.points-copy {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.points-icon {
+  font-size: 34px;
+  color: #f2d59e;
+}
+.points-banner .eyebrow {
+  color: #e2e9df;
+}
+.points-copy strong {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.points-copy strong span {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.progress-copy {
+  width: min(270px, 45%);
+  color: #f3f5ef;
+  font-size: 0.82rem;
+}
+.progress-track {
+  height: 7px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #f1d49a;
+  transition: width 0.2s ease;
+}
+.main-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.main-nav button {
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
+.main-nav button.active {
+  border-color: #dce6dc;
+  background: var(--soft-green);
+  color: var(--green-dark);
+}
+.main-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+.panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.section-heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+.today-label,
+.task-total,
+.store-balance {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--soft-green);
+  color: var(--green-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.calendar-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 4px 0 14px;
+}
+.calendar-toolbar h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.calendar-arrow {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.weekday {
+  padding: 6px 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.calendar-day {
+  position: relative;
+  display: flex;
+  min-height: 65px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+}
+.calendar-day small {
+  color: var(--muted);
+  font-size: 0.58rem;
+}
+.calendar-day.outside-month {
+  color: #b9bcb5;
+}
+.calendar-day.selected {
+  border-color: #8ba994;
+  background: var(--soft-green);
+  color: var(--green-dark);
+  font-weight: 800;
+}
+.calendar-day.has-tasks:not(.selected) {
+  background: #faf8f1;
+}
+.day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.completed-dot {
+  background: var(--green);
+}
+.tasks-panel {
+  min-height: 390px;
+}
+.task-form {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 13px;
+  background: #f8f7f2;
+}
+.task-form label,
+.reward-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #5e6962;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.task-form input,
+.reward-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline-color: var(--green);
+  background: white;
+  color: var(--ink);
+}
+.full-field {
+  width: 100%;
+}
+.form-row {
+  display: flex;
+  align-items: end;
+  gap: 9px;
+}
+.form-row label {
+  flex: 1;
+  min-width: 0;
+}
+.add-task-button,
+.complete-button,
+.reward-card button,
+.reward-form button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.add-task-button:hover,
+.complete-button:hover,
+.reward-card button:hover,
+.reward-form button:hover {
+  background: var(--green-dark);
+}
+.form-error,
+.error-message {
+  color: #a63d35;
+  font-size: 0.82rem;
+}
+.task-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+.task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.task-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  height: 23px;
+  border: 1px solid #c8d4c9;
+  border-radius: 50%;
+  color: var(--green);
+}
+.task-details {
+  flex: 1;
+  min-width: 0;
+}
+.task-details h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.task-details p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.task-points {
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.text-button {
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.delete-button {
+  color: #a65a50;
+}
+.completed .task-details h3 {
+  color: #8c958e;
+  text-decoration: line-through;
+}
+.completed .task-check {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+.completed-label {
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.empty-state {
+  padding: 34px 10px;
+  color: var(--muted);
+  text-align: center;
+}
+.empty-state h3 {
+  margin: 7px 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+.empty-state p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.empty-icon {
+  color: var(--gold);
+  font-size: 1.7rem;
+}
+.reward-panel {
+  grid-column: 1 / -1;
+}
+.muted-copy {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.add-reward-toggle,
+.secondary-button {
+  padding: 9px 13px;
+  border: 1px solid #d8e2d8;
+  border-radius: 9px;
+  background: var(--soft-green);
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.reward-form {
+  display: grid;
+  gap: 12px;
+  margin: 15px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f8f7f2;
+}
+.reward-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 13px;
+  margin-top: 18px;
+}
+.reward-card {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.reward-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  background: var(--soft-gold);
+  font-size: 1.4rem;
+}
+.reward-card h3 {
+  margin: 12px 0 5px;
+  font-size: 0.95rem;
+}
+.reward-card p {
+  min-height: 38px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.reward-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+}
+.reward-card-footer strong {
+  color: #a77b35;
+  font-size: 0.85rem;
+}
+.reward-card button {
+  font-size: 0.72rem;
+}
+.purchase-history {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.purchase-history h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+.purchase-history ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.purchase-history li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #efede7;
+  font-size: 0.8rem;
+}
+.purchase-history li strong {
+  color: #a77b35;
+}
+.site-footer {
+  padding: 28px 0 8px;
+  color: #929991;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.loading-message {
+  color: var(--muted);
+}
+.error-message {
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: #fff0ed;
+}
+@media (max-width: 820px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  .calendar-panel,
+  .tasks-panel {
+    grid-column: 1;
+  }
+}
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 22px 13px;
+  }
+  .points-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .progress-copy {
+    width: 100%;
+  }
+  .panel {
+    padding: 15px;
+  }
+  .calendar-day {
+    min-height: 55px;
+  }
+  .calendar-day small {
+    font-size: 0.52rem;
+  }
+  .form-row {
+    flex-wrap: wrap;
+  }
+  .form-row label {
+    min-width: 42%;
+  }
+  .add-task-button {
+    flex: 1;
+  }
+  .task-card {
+    flex-wrap: wrap;
+  }
+  .task-actions {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 33px;
+  }
+}
