@@ -1,5 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from "vue";
+import AppHeader from "./components/AppHeader.vue";
+import PointsDisplay from "./components/PointsDisplay.vue";
 import CalendarView from "./components/CalendarView.vue";
 import TaskForm from "./components/TaskForm.vue";
 import TaskCard from "./components/TaskCard.vue";

@@ -1,22 +1,6 @@
-# Day by Day Planner
+## About this project
 
-A single-user daily planner built using the same general stack as the Animal Adoption Board project:
-
-- Vue 3
-- Vite
-- Express 5
-- SQLite using Node's built-in `node:sqlite` module
-
-## Features in this starter version
-
-- Monthly calendar with task indicators.
-- Add tasks with a date, notes, and point value.
-- View tasks for the selected day.
-- Edit task names and delete tasks.
-- Complete a task to earn its points. A task can award points only once.
-- Add custom rewards to the reward store.
-- Redeem rewards when the points balance is high enough.
-- SQLite persistence for tasks, points, rewards, and purchases.
+daily planner ment to encourage people to get their daily tasks done. implements randomized reward point system ment for stacking up points to choose from rewards. Rewards can be made and some rewards already exist.
 
 ## Requirements
 
@@ -74,10 +58,6 @@ node seed.js
 
 This resets tasks and points and recreates the starter rewards.
 
-## Notes about this first version
+## AI disclosure
 
-- This is a local, single-user project. It does not include accounts or login.
-- Completing a task awards its points once. Completed tasks cannot be edited in this starter version.
-- Deleting a task does not reverse points that were already earned.
-- The calendar is a monthly view. Selecting a date displays that day's tasks.
-- The edit action currently changes the task name; additional edit fields can be added as the project develops.
+Chat GPT was used to assist in this projects creation. Was used for generating code, debuging, some brainstorming, and created the starting instructions in this todo. Was also used to create css but the file was edited by me. The code the AI generated was reviewed by me and anything unnesecary or too intricate for this project was removed. Whiling figuring out how to add the randomizer function to the site I relied on the AI to help me brainstorm how to do it. I had to reprompt it many times to get the result I was looking for.
