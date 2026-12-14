@@ -39,7 +39,7 @@ function submitReward() {
   <section class="panel reward-panel">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">A LITTLE SOMETHING TO LOOK FORWARD TO</p>
+        <p class="eyebrow">SOMETHING TO WORK TOWARD</p>
         <h2>Reward Store</h2>
         <p class="muted-copy">
           Use your points to redeem rewards you add to your store.
