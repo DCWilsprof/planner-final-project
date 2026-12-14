@@ -557,3 +557,15 @@ button:disabled {
     padding-left: 33px;
   }
 }
+
+.calendar-day.has-holiday {
+  box-shadow: inset 0 0 0 1px #c68a36;
+}
+
+.holiday-label {
+  color: #b7791f;
+  font-size: 0.65rem;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

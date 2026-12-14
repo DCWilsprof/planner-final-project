@@ -41,21 +41,47 @@ function submitReward() {
       <div>
         <p class="eyebrow">A LITTLE SOMETHING TO LOOK FORWARD TO</p>
         <h2>Reward Store</h2>
-        <p class="muted-copy">Use your points to redeem rewards you add to your store.</p>
+        <p class="muted-copy">
+          Use your points to redeem rewards you add to your store.
+        </p>
       </div>
       <div class="store-balance">✧ {{ points }} pts</div>
     </div>
 
-    <button class="secondary-button add-reward-toggle" @click="showForm = !showForm">
+    <button
+      class="secondary-button add-reward-toggle"
+      @click="showForm = !showForm"
+    >
       {{ showForm ? "Close form" : "+ Create a reward" }}
     </button>
 
     <form v-if="showForm" class="reward-form" @submit.prevent="submitReward">
-      <label>Reward name <input v-model="name" maxlength="80" required placeholder="Example: Pick the weekend activity" /></label>
-      <label>Description <input v-model="description" maxlength="200" placeholder="What does this reward mean?" /></label>
+      <label
+        >Reward name
+        <input
+          v-model="name"
+          maxlength="80"
+          required
+          placeholder="Example: Pick the weekend activity"
+      /></label>
+      <label
+        >Description
+        <input
+          v-model="description"
+          maxlength="200"
+          placeholder="What does this reward mean?"
+      /></label>
       <div class="form-row">
         <label>Icon <input v-model="icon" maxlength="4" /></label>
-        <label>Point cost <input v-model.number="cost" type="number" min="1" max="100000" required /></label>
+        <label
+          >Point cost
+          <input
+            v-model.number="cost"
+            type="number"
+            min="1"
+            max="100000"
+            required
+        /></label>
         <button type="submit">Save reward</button>
       </div>
       <p v-if="error" class="form-error">{{ error }}</p>
@@ -81,10 +107,21 @@ function submitReward() {
 
     <div class="purchase-history">
       <h3>Recently redeemed</h3>
-      <p v-if="!purchases.length" class="muted-copy">Your redeemed rewards will appear here.</p>
+
+      <p v-if="!purchases.length" class="muted-copy">
+        Your redeemed rewards will appear here.
+      </p>
+
       <ul v-else>
         <li v-for="purchase in purchases" :key="purchase.id">
-          <span>{{ purchase.reward_name }}</span>
+          <div>
+            <span> {{ purchase.icon }} {{ purchase.reward_name }} </span>
+
+            <p v-if="purchase.description" class="muted-copy">
+              {{ purchase.description }}
+            </p>
+          </div>
+
           <strong>-{{ purchase.points_spent }} pts</strong>
         </li>
       </ul>

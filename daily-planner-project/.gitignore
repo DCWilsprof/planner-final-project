@@ -1,4 +1,26 @@
-node_modules/
-dist/
-planner.db
+
+
+
 .DS_Store
+# Environment variables and API keys
+.env
+.env.*
+!.env.example# Dependencies
+node_modules/
+
+# Build files
+dist/
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Local database files
+planner.db
+planner.db-shm
+planner.db-wal
+planner.db-journal
+
+# Log files
+*.log

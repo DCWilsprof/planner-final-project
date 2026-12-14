@@ -224,6 +224,32 @@ app.get("/api/purchases", (req, res) => {
   res.json(purchases);
 });
 
+app.get("/api/holidays/:year", async (req, res) => {
+  const year = Number(req.params.year);
+
+  if (!Number.isInteger(year) || year < 1900 || year > 2100) {
+    return res.status(400).json({ error: "Invalid year." });
+  }
+
+  try {
+    const response = await fetch(
+      `https://date.nager.at/api/v3/PublicHolidays/${year}/US`,
+      { signal: AbortSignal.timeout(5000) },
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not retrieve holidays.");
+    }
+
+    const holidays = await response.json();
+
+    res.json(holidays);
+  } catch (error) {
+    console.error("Holiday API error:", error.message);
+    res.status(503).json({ error: "Holiday information is unavailable." });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Planner API running at http://localhost:${port}`);
 });
