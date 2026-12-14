@@ -16,7 +16,9 @@ function localDateString(date) {
 
 const today = localDateString(new Date());
 const selectedDate = ref(today);
-const currentMonth = ref(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+const currentMonth = ref(
+  new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+);
 const tasks = ref([]);
 const rewards = ref([]);
 const purchases = ref([]);
@@ -26,11 +28,11 @@ const error = ref("");
 const activeTab = ref("planner");
 
 const selectedTasks = computed(() =>
-  tasks.value.filter((task) => task.task_date === selectedDate.value)
+  tasks.value.filter((task) => task.task_date === selectedDate.value),
 );
 
-const completedToday = computed(() =>
-  selectedTasks.value.filter((task) => task.completed).length
+const completedToday = computed(
+  () => selectedTasks.value.filter((task) => task.completed).length,
 );
 
 async function request(url, options = {}) {
@@ -151,7 +153,7 @@ function changeMonth(amount) {
   currentMonth.value = new Date(
     currentMonth.value.getFullYear(),
     currentMonth.value.getMonth() + amount,
-    1
+    1,
   );
 }
 
@@ -169,10 +171,16 @@ onMounted(loadData);
     />
 
     <nav class="main-nav" aria-label="Main navigation">
-      <button :class="{ active: activeTab === 'planner' }" @click="activeTab = 'planner'">
+      <button
+        :class="{ active: activeTab === 'planner' }"
+        @click="activeTab = 'planner'"
+      >
         My Planner
       </button>
-      <button :class="{ active: activeTab === 'rewards' }" @click="activeTab = 'rewards'">
+      <button
+        :class="{ active: activeTab === 'rewards' }"
+        @click="activeTab = 'rewards'"
+      >
         Reward Store
       </button>
     </nav>
@@ -203,7 +211,13 @@ onMounted(loadData);
         <div class="section-heading">
           <div>
             <p class="eyebrow">YOUR DAILY CHECKLIST</p>
-            <h2>{{ selectedDate === today ? "Today's Tasks" : "Tasks for " + selectedDate }}</h2>
+            <h2>
+              {{
+                selectedDate === today
+                  ? "Today's Tasks"
+                  : "Tasks for " + selectedDate
+              }}
+            </h2>
           </div>
           <span class="task-total">{{ selectedTasks.length }} tasks</span>
         </div>
@@ -237,9 +251,5 @@ onMounted(loadData);
         @add="addReward"
       />
     </main>
-
-    <footer class="site-footer">
-      Small steps add up. Keep going!
-    </footer>
   </div>
 </template>

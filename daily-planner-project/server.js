@@ -90,7 +90,7 @@ app.patch("/api/tasks/:id", (req, res) => {
   res.json({ ...saved, completed: Boolean(saved.completed) });
 });
 
-app.post("/api/tasks/:id/complete", (req, res) => {
+const pointsEarned = Math.floor(Math.random() * 21) + 5; (req, res) => {
   const id = Number(req.params.id);
   const task = db.prepare("SELECT * FROM tasks WHERE id = ?").get(id);
   if (!task) return res.status(404).json({ error: "Task not found." });
