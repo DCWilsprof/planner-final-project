@@ -88,6 +88,8 @@ const calendarDays = computed(() => {
       }"
       @click="emit('select-date', day.dateString)"
     >
+      <span>{{ day.number }}</span>
+
       <small v-if="day.holiday" class="holiday-label">
         {{ day.holiday.name }}
       </small>

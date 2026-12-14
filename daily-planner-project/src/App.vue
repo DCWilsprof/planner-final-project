@@ -1,7 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from "vue";
-import AppHeader from "./components/AppHeader.vue";
-import PointsDisplay from "./components/PointsDisplay.vue";
+import { ref, computed, onMounted, watch } from "vue";
 import CalendarView from "./components/CalendarView.vue";
 import TaskForm from "./components/TaskForm.vue";
 import TaskCard from "./components/TaskCard.vue";
@@ -22,6 +20,7 @@ const currentMonth = ref(
 const tasks = ref([]);
 const rewards = ref([]);
 const purchases = ref([]);
+const holidays = ref([]);
 const points = ref(0);
 const loading = ref(false);
 const error = ref("");
@@ -61,6 +60,29 @@ async function request(url, options = {}) {
   }
 
   return data;
+}
+
+async function loadHolidays() {
+  const year = currentMonth.value.getFullYear();
+
+  try {
+    const years = [year - 1, year, year + 1];
+
+    const holidayData = await Promise.all(
+      years.map((holidayYear) => request(`/api/holidays/${holidayYear}`)),
+    );
+
+    // Prevent an older request from replacing the current year's data.
+    if (currentMonth.value.getFullYear() === year) {
+      holidays.value = holidayData.flat();
+    }
+  } catch (err) {
+    console.error("Could not load holidays:", err.message);
+
+    if (currentMonth.value.getFullYear() === year) {
+      holidays.value = [];
+    }
+  }
 }
 
 async function loadData() {
@@ -175,6 +197,10 @@ function changeMonth(amount) {
 }
 
 onMounted(loadData);
+
+watch(() => currentMonth.value.getFullYear(), loadHolidays, {
+  immediate: true,
+});
 </script>
 
 <template>
@@ -217,6 +243,7 @@ onMounted(loadData);
 
         <CalendarView
           :tasks="tasks"
+          :holidays="holidays"
           :selected-date="selectedDate"
           :current-month="currentMonth"
           @select-date="selectedDate = $event"
