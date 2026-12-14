@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   title TEXT NOT NULL,
   description TEXT NOT NULL DEFAULT '',
   task_date TEXT NOT NULL,
-  points INTEGER NOT NULL DEFAULT 10 CHECK (points >= 0),
+  points INTEGER NOT NULL DEFAULT 0 CHECK (points >= 0),
   completed INTEGER NOT NULL DEFAULT 0 CHECK (completed IN (0, 1)),
   completed_at TEXT
 );

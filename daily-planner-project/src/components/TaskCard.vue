@@ -14,7 +14,11 @@ const emit = defineEmits(["complete", "edit", "delete"]);
     <div class="task-details">
       <h3>{{ task.title }}</h3>
       <p v-if="task.description">{{ task.description }}</p>
-      <span class="task-points">✧ {{ task.points }} points</span>
+      <span v-if="task.completed" class="task-points">
+        ✧ {{ task.points }} points earned
+      </span>
+
+      <span v-else class="task-points"> ✧ Mystery points (5–25) </span>
     </div>
     <div class="task-actions">
       <button
@@ -25,8 +29,12 @@ const emit = defineEmits(["complete", "edit", "delete"]);
         Complete
       </button>
       <span v-else class="completed-label">Completed</span>
-      <button v-if="!task.completed" class="text-button" @click="emit('edit')">Edit</button>
-      <button class="text-button delete-button" @click="emit('delete')">Delete</button>
+      <button v-if="!task.completed" class="text-button" @click="emit('edit')">
+        Edit
+      </button>
+      <button class="text-button delete-button" @click="emit('delete')">
+        Delete
+      </button>
     </div>
   </article>
 </template>

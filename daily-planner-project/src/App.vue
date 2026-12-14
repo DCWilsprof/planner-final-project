@@ -37,12 +37,29 @@ const completedToday = computed(
 
 async function request(url, options = {}) {
   const response = await fetch(url, options);
+
   if (response.status === 204) {
-    if (!response.ok) throw new Error("The request could not be completed.");
     return null;
   }
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Something went wrong.");
+
+  const text = await response.text();
+
+  if (!text.trim()) {
+    throw new Error(`Empty response from ${url} (Status: ${response.status})`);
+  }
+
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error(`Invalid JSON from ${url} (Status: ${response.status})`);
+  }
+
+  if (!response.ok) {
+    throw new Error(data.error || "Something went wrong.");
+  }
+
   return data;
 }
 

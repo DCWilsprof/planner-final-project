@@ -9,7 +9,6 @@ const emit = defineEmits(["add"]);
 const title = ref("");
 const description = ref("");
 const taskDate = ref(props.selectedDate);
-const points = ref(10);
 const error = ref("");
 
 watch(
